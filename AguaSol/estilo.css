@@ -1,0 +1,64 @@
+
+:root{color-scheme:light;--bg:#eef5f6;--card:#fff;--ink:#10333d;--soft:#52717a;--line:#cfe0e3;--agua:#0b7d99;--sol:#e9a700}
+
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0c1d23;--card:#132a32;--ink:#e4f1f3;--soft:#96b4bc;--line:#28444d;--agua:#3fb8d4;--sol:#ffc53d}
+}
+
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;overflow:hidden}
+
+body{font:14px/1.3 "Trebuchet MS",sans-serif;background:var(--bg);color:var(--ink)}
+
+form{height:100vh;display:grid;grid-template-columns:320px 1fr;grid-template-rows:auto minmax(0,1fr);gap:8px;padding:8px}
+
+header{grid-column:1/-1}
+h1{display:inline;margin:0 10px 0 0;border-bottom:4px solid var(--sol)}
+
+aside,.res,.kpis,.pan{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px}
+
+aside{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;align-content:space-between;min-height:0}
+
+aside label{font-size:12px;align-self:end;color:var(--soft)}
+
+input,select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:5px;padding:3px}
+
+aside input,aside select{display:block;width:100%}
+
+button,.btn,.tabs label{font:inherit;padding:5px 9px;border:0;border-radius:6px;background:var(--agua);color:var(--card);cursor:pointer;text-decoration:none;text-align:center}
+
+.der{display:flex;flex-direction:column;gap:6px;min-width:0;min-height:0}
+
+.res b{font-size:30px;color:var(--agua);margin-right:10px}
+
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;font-size:11px}
+.kpis b{display:block;font-size:17px;color:var(--agua)}
+
+.tabs{display:flex;gap:4px}
+.tabs label{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+
+input[name=tab]{position:absolute;opacity:0}
+
+.pan{display:none;flex:1;min-height:0;flex-direction:column;gap:6px}
+.pan svg{flex:1;min-height:0;height:0;width:100%;fill:var(--agua)}
+
+svg text{fill:var(--soft);font-size:11px}
+
+.pan:has(.s-pot):has(#c-pot:not(:checked)) .s-pot,.pan:has(#c-agua:not(:checked)) .s-agua,.pan:has(#c-niv:not(:checked)) .s-niv{display:none}
+
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1;min-height:0}
+
+table{width:100%;height:100%;border-collapse:collapse;font-size:min(12px,1.5vh);text-align:right}
+td,th{padding:0 4px;border-bottom:1px solid var(--line)}
+
+.der:has(#t0:checked) .p0{display:flex}
+.der:has(#t0:checked) [for=t0]{background:var(--agua);color:var(--card)}
+.der:has(#t1:checked) .p1{display:flex}
+.der:has(#t1:checked) [for=t1]{background:var(--agua);color:var(--card)}
+.der:has(#t2:checked) .p2{display:flex}
+.der:has(#t2:checked) [for=t2]{background:var(--agua);color:var(--card)}
+.der:has(#t3:checked) .p3{display:flex}
+.der:has(#t3:checked) [for=t3]{background:var(--agua);color:var(--card)}
+.der:has(#t4:checked) .p4{display:flex}
+.der:has(#t4:checked) [for=t4]{background:var(--agua);color:var(--card)}
+.der:has(#t5:checked) .p5{display:flex}
+.der:has(#t5:checked) [for=t5]{background:var(--agua);color:var(--card)}
